@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math App - Camera Test</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f0f2f5;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        video, canvas {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            border: 2px solid #333;
+            margin-bottom: 10px;
+        }
+        .controls {
+            margin-top: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:active {
+            background-color: #0056b3;
+        }
+        #photo-result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>カメラ機能テスト</h2>
+    
+    <video id="video" autoplay playsinline></video>
+    
+    <div class="controls">
+        <button id="snap">シャッターを切る</button>
+    </div>
+
+    <div id="photo-result">
+        <p>撮影された画像：</p>
+        <canvas id="canvas"></canvas>
+    </div>
+</div>
+
+<script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const snap = document.getElementById('snap');
+    const context = canvas.getContext('2d');
+
+    // 1. カメラへのアクセスをリクエスト
+    async function initCamera() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: "user" }, // フロントカメラを使用
+                audio: false
+            });
+            video.srcObject = stream;
+        } catch (err) {
+            console.error("カメラの起動に失敗しました: ", err);
+            alert("カメラの使用を許可してください。");
+        }
+    }
+
+    // 2. シャッターボタンが押された時の処理
+    snap.addEventListener('click', () => {
+        // ビデオの現在のフレームをキャンバスのサイズに合わせる
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        
+        // キャンバスにビデオの現在の映像を描画（コピー）
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        
+        // 必要に応じて、ここで画像をデータ化してFirebase Storageに送る処理を追加可能
+        // const dataUrl = canvas.toDataURL('image/jpeg');
+        // console.log(dataUrl); 
+    });
+
+    // ページ読み込み時にカメラを起動
+    initCamera();
+</script>
+
+</body>
+</html>
