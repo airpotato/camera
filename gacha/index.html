@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>リアルガチャシミュレーター</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="gacha-container">
+        <div id="counter-display">あと <span id="remaining-count">-</span> 人</div>
+
+        <div id="gacha-machine">
+            <img src="images/gacha_body.png" id="gacha-body" alt="ガチャ本体">
+            
+            <img src="images/gacha_handle.png" id="gacha-handle" alt="ハンドル" onclick="spinGacha()">
+
+            <img src="images/gacha_capsule.png" id="gacha-capsule" alt="カプセル">
+
+            <div id="result-window">
+    <button id="close-button" onclick="closeResult()">×</button>
+    
+    <img src="" id="result-image" alt="ガチャ結果">
+</div>
+        </div>
+
+        <div class="button-group">
+            <button id="reset-button" onclick="resetGacha()">リセット</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
